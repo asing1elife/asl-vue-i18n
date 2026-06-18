@@ -1,0 +1,9 @@
+.gradle/
+.intellijPlatform/
+.idea/
+.vscode/
+build/
+bin/
+out/
+*.iml
+.DS_Store

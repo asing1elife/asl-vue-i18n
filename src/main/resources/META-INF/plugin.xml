@@ -1,0 +1,30 @@
+<idea-plugin>
+    <id>com.asl.vue.i18n</id>
+    <name>ASL Vue I18n</name>
+    <vendor email="dev@asl.local">ASL</vendor>
+    <description><![CDATA[
+        Navigation and inspections for vue-i18n keys in Vue projects.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <gotoDeclarationHandler implementation="com.asl.vuei18n.VueI18nGotoDeclarationHandler"/>
+
+        <localInspection
+                shortName="VueI18nMissingKey"
+                displayName="Missing vue-i18n key"
+                groupName="Vue I18n"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.asl.vuei18n.MissingI18nKeyInspection"/>
+
+        <localInspection
+                shortName="VueI18nUnusedKey"
+                displayName="Unused vue-i18n key"
+                groupName="Vue I18n"
+                enabledByDefault="true"
+                level="WEAK WARNING"
+                implementationClass="com.asl.vuei18n.UnusedI18nKeyInspection"/>
+    </extensions>
+</idea-plugin>
