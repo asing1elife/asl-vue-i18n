@@ -316,7 +316,11 @@ final class I18nUtil {
     }
 
     private static boolean looksLikeI18nKey(String value) {
-        return !value.isBlank() && value.indexOf('.') > 0 && !value.contains(" ");
+        String trimmed = value.trim();
+        return !trimmed.isEmpty()
+                && !trimmed.contains("\n")
+                && !trimmed.contains("\r")
+                && !trimmed.contains("${");
     }
 
     private static int skipWhitespace(String text, int index) {
