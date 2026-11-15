@@ -1,10 +1,12 @@
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
+
 plugins {
     id("java")
-    id("org.jetbrains.intellij.platform") version "2.6.0"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
 group = "com.asl"
-version = "0.1.4"
+version = "0.1.5"
 
 repositories {
     mavenCentral()
@@ -15,7 +17,7 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        local("/Users/asing1elife/Applications/IntelliJ IDEA.app/Contents")
+        intellijIdea("2026.1")
     }
 }
 
@@ -30,10 +32,19 @@ intellijPlatform {
         name = "ASL Vue I18n"
         ideaVersion {
             sinceBuild = "261"
+            untilBuild = provider { null }
         }
     }
-}
-
-tasks.named("buildSearchableOptions") {
-    enabled = false
+    buildSearchableOptions = false
+    pluginVerification {
+        ides {
+            current()
+            val localIde = providers.gradleProperty("verificationIdePath").orNull
+            if (localIde != null) {
+                local(file(localIde))
+            } else {
+                create(IntelliJPlatformType.IntellijIdea, "2026.3")
+            }
+        }
+    }
 }
